@@ -5,6 +5,7 @@ import * as serviceModel from "../models/service.model.js";
 import * as orderModel from "../models/order.model.js";
 import { TRANSITIONS } from "../constants/orderStatus.js";
 
+const ROLES_SEE_REVENUE = ["boss", "superadmin"];
 const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 const makeTrackingSuffix = () =>
   Array.from({ length: 6 }, () => CHARS[randomInt(CHARS.length)]).join("");
@@ -160,6 +161,27 @@ export async function getUserOrders(userId, limit, page) {
 
   return {
     data: order,
+    pagination: {
+      page: page,
+      limit: limit,
+      total: total,
+      totalPages: Math.ceil(total / limit),
+    },
+  };
+}
+
+export async function getStaffOrders(filters, page, limit, role) {
+  const offset = (page - 1) * limit;
+  const [order, total] = await Promise.all([
+    orderModel.findOrdersForStaff(filters, limit, offset),
+    orderModel.countOrdersForStaff(filters),
+  ]);
+  const data = ROLES_SEE_REVENUE.includes(role)
+    ? order
+    : order.map(({ totalPrice, ...rest }) => rest);
+
+  return {
+    data: data,
     pagination: {
       page: page,
       limit: limit,
