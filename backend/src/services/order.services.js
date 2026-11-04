@@ -163,8 +163,8 @@ export async function getUserOrders(userId, limit, page) {
     pagination: {
       page: page,
       limit: limit,
-      total: total.total,
-      totalPages: Math.ceil(total.total / limit),
+      total: total,
+      totalPages: Math.ceil(total / limit),
     },
   };
 }

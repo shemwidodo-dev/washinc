@@ -123,5 +123,5 @@ export async function countOrderByUserId(userId) {
     [userId],
   );
   const r = rows[0];
-  return { total: Number(r.total) };
+  return Number(r.total);
 }
