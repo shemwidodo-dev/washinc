@@ -145,3 +145,64 @@ export async function getMyOrders(req, res, next) {
     next(error);
   }
 }
+
+function isValidDate(s) {
+  const d = new Date(`${s}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
+}
+
+export async function getStaffOrders(req, res, next) {
+  try {
+    const query = req.query ?? {};
+    const status = query.status === undefined ? "" : query.status;
+    if (status && !ORDER_STATUSES.includes(query.status))
+      return res.status(400).json({
+        message: `Status must be one of: ${ORDER_STATUSES.join(", ")}`,
+      });
+    const search = query.search === undefined ? "" : query.search;
+    if (typeof search !== "string")
+      return res.status(400).json({ message: "Search is not string" });
+    if (search.length > 100)
+      return res
+        .status(400)
+        .json({ message: "Search must be 100 character or less" });
+    const regex = /^\d{4}-\d{2}-\d{2}$/;
+    const dateFrom = query.dateFrom === undefined ? "" : query.dateFrom;
+    if (dateFrom && !regex.test(dateFrom))
+      return res.status(400).json({ message: "Date From format is wrong" });
+    if (dateFrom && !isValidDate(dateFrom))
+      return res.status(400).json({ message: "Date From is not real" });
+    const dateTo = query.dateTo === undefined ? "" : query.dateTo;
+    if (dateTo && !regex.test(dateTo))
+      return res.status(400).json({ message: "Date To format is wrong" });
+    if (dateTo && !isValidDate(dateTo))
+      return res.status(400).json({ message: "Date To is not real" });
+    if (dateFrom && dateTo && dateFrom > dateTo)
+      return res.status(400).json({ message: "Date From pass Date To" });
+    const limit = query.limit === undefined ? 10 : Number(query.limit);
+    if (limit > 50)
+      return res.status(400).json({ message: "Limit must be 50 or less" });
+    const page = query.page === undefined ? 1 : Number(query.page);
+    if (!Number.isInteger(limit) || limit <= 0)
+      return res.status(400).json({ message: "Invalid type of limit" });
+    if (!Number.isInteger(page) || page <= 0 || page > 10000)
+      return res.status(400).json({ message: "Invalid type of page" });
+
+    const filters = {
+      status: status,
+      search: search.trim(),
+      dateFrom: dateFrom,
+      dateTo: dateTo,
+    };
+    const role = req.user.role;
+    const result = await orderService.getStaffOrders(
+      filters,
+      page,
+      limit,
+      role,
+    );
+    res.status(200).json(result);
+  } catch (error) {
+    next(error);
+  }
+}
