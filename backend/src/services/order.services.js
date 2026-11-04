@@ -150,3 +150,21 @@ export async function updateOrderStatus(orderId, newStatus, note, changedBy) {
     };
   });
 }
+
+export async function getUserOrders(userId, limit, page) {
+  const offset = (page - 1) * limit;
+  const [order, total] = await Promise.all([
+    orderModel.findOrderByUserId(userId, limit, offset),
+    orderModel.countOrderByUserId(userId),
+  ]);
+
+  return {
+    data: order,
+    pagination: {
+      page: page,
+      limit: limit,
+      total: total.total,
+      totalPages: Math.ceil(total.total / limit),
+    },
+  };
+}
