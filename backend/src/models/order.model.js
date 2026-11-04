@@ -101,3 +101,27 @@ export async function updateStatus(client, orderId, status) {
     orderId,
   ]);
 }
+
+export async function findOrderByUserId(userId, limit, offset) {
+  const { rows } = await query(
+    "SELECT o.id, o.tracking_code, o.status, o.total_price, o.created_at, (SELECT COUNT(*) FROM order_items oi WHERE oi.order_id = o.id) AS item_count FROM orders o WHERE o.user_id = $1 ORDER BY o.created_at DESC, o.id DESC LIMIT $2 OFFSET $3",
+    [userId, limit, offset],
+  );
+  return rows.map((r) => ({
+    id: Number(r.id),
+    trackingCode: r.tracking_code,
+    status: r.status,
+    totalPrice: Number(r.total_price),
+    createdAt: r.created_at,
+    itemCount: Number(r.item_count),
+  }));
+}
+
+export async function countOrderByUserId(userId) {
+  const { rows } = await query(
+    "SELECT COUNT(*) AS total FROM orders WHERE user_id = $1",
+    [userId],
+  );
+  const r = rows[0];
+  return { total: Number(r.total) };
+}
