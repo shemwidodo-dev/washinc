@@ -5,11 +5,18 @@ import {
   createOrder,
   updateOrderStatus,
   getMyOrders,
+  getStaffOrders,
 } from "../controllers/order.controller.js";
 
 const router = Router();
 
 router.post("/", auth, requiredRole("customer"), createOrder);
+router.get(
+  "/",
+  auth,
+  requiredRole("admin", "boss", "superadmin"),
+  getStaffOrders,
+);
 router.patch(
   "/:id/status",
   auth,
