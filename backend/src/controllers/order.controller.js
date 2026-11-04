@@ -126,3 +126,22 @@ export async function updateOrderStatus(req, res, next) {
     next(error);
   }
 }
+
+export async function getMyOrders(req, res, next) {
+  try {
+    const query = req.query ?? {};
+    const limit = query.limit === undefined ? 10 : Number(query.limit);
+    if (limit > 50)
+      return res.status(400).json({ message: "Limit must be 50 or less" });
+    const page = query.page === undefined ? 1 : Number(query.page);
+    if (!Number.isInteger(limit) || limit <= 0)
+      return res.status(400).json({ message: "Invalid type of limit" });
+    if (!Number.isInteger(page) || page <= 0 || page > 10000)
+      return res.status(400).json({ message: "Invalid type of page" });
+    const userId = req.user.id;
+    const result = await orderService.getUserOrders(userId, limit, page);
+    res.status(200).json(result);
+  } catch (error) {
+    next(error);
+  }
+}
