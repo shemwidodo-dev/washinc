@@ -125,3 +125,66 @@ export async function countOrderByUserId(userId) {
   const r = rows[0];
   return Number(r.total);
 }
+
+function buildStaffFilters(filters) {
+  const conditions = [];
+  const params = [];
+
+  if (filters.status) {
+    params.push(filters.status);
+    conditions.push(`o.status = $${params.length}`);
+  }
+  if (filters.search) {
+    const escaped = filters.search.replace(/[\\%_]/g, "\\$&");
+    params.push(`%${escaped}%`);
+    conditions.push(
+      `(o.tracking_code ILIKE $${params.length} OR u.name ILIKE $${params.length} OR u.phone ILIKE $${params.length})`,
+    );
+  }
+  if (filters.dateFrom) {
+    params.push(filters.dateFrom);
+    conditions.push(
+      `o.created_at >= (($${params.length}::date)::timestamp) AT TIME ZONE 'Asia/Jakarta'`,
+    );
+  }
+  if (filters.dateTo) {
+    params.push(filters.dateTo);
+    conditions.push(
+      `o.created_at < (($${params.length}::date + 1)::timestamp) AT TIME ZONE 'Asia/Jakarta'`,
+    );
+  }
+
+  const where = conditions.length ? `WHERE ${conditions.join(" AND ")}` : "";
+
+  return { where, params };
+}
+
+export async function findOrdersForStaff(filters, limit, offset) {
+  const { where, params } = buildStaffFilters(filters);
+  const limitIdx = params.length + 1;
+  const offsetIdx = params.length + 2;
+  const { rows } = await query(
+    `SELECT o.id, o.tracking_code, o.status, o.total_price, o.created_at, (SELECT COUNT(*) FROM order_items oi WHERE oi.order_id = o.id) AS item_count, u.name as customer_name, u.phone as customer_phone FROM orders o JOIN users u ON u.id = o.user_id ${where} ORDER BY o.created_at DESC, o.id DESC LIMIT $${limitIdx} OFFSET $${offsetIdx}`,
+    [...params, limit, offset],
+  );
+  return rows.map((r) => ({
+    id: Number(r.id),
+    trackingCode: r.tracking_code,
+    status: r.status,
+    totalPrice: Number(r.total_price),
+    createdAt: r.created_at,
+    itemCount: Number(r.item_count),
+    customerName: r.customer_name,
+    customerPhone: r.customer_phone,
+  }));
+}
+
+export async function countOrdersForStaff(filters) {
+  const { where, params } = buildStaffFilters(filters);
+  const { rows } = await query(
+    `SELECT COUNT(*) AS total FROM orders o JOIN users u ON u.id = o.user_id ${where}`,
+    params,
+  );
+  const r = rows[0];
+  return Number(r.total);
+}
