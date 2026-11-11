@@ -6,6 +6,7 @@ import {
   updateOrderStatus,
   getMyOrders,
   getStaffOrders,
+  getOrderDetail,
 } from "../controllers/order.controller.js";
 
 const router = Router();
@@ -24,4 +25,5 @@ router.patch(
   updateOrderStatus,
 );
 router.get("/me", auth, requiredRole("customer"), getMyOrders);
+router.get("/:id", auth, getOrderDetail);
 export default router;
