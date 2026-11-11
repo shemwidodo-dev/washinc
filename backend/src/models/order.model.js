@@ -188,3 +188,25 @@ export async function countOrdersForStaff(filters) {
   const r = rows[0];
   return Number(r.total);
 }
+
+export async function findOrderById(orderId) {
+  const { rows } = await query(
+    "SELECT o.id, o.tracking_code, o.user_id, u.name as customer_name, u.phone as customer_phone, o.pickup_address, o.pickup_notes, o.status, o.total_price, o.created_at FROM orders o JOIN users u ON o.user_id = u.id WHERE o.id = $1",
+    [orderId],
+  );
+  const r = rows[0];
+  if (!r) return null;
+
+  return {
+    id: Number(r.id),
+    trackingCode: r.tracking_code,
+    userId: Number(r.user_id),
+    customerName: r.customer_name,
+    customerPhone: r.customer_phone,
+    pickupAddress: r.pickup_address,
+    pickupNotes: r.pickup_notes,
+    status: r.status,
+    totalPrice: Number(r.total_price),
+    createdAt: r.created_at,
+  };
+}
