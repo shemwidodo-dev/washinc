@@ -206,3 +206,18 @@ export async function getStaffOrders(req, res, next) {
     next(error);
   }
 }
+
+export async function getOrderDetail(req, res, next) {
+  try {
+    const orderId = Number(req.params.id);
+    if (!Number.isInteger(orderId) || orderId <= 0) {
+      return res.status(400).json({ message: "Invalid order ID" });
+    }
+    const userId = req.user.id;
+    const role = req.user.role;
+    const result = await orderService.getOrderDetail(orderId, userId, role);
+    res.status(200).json(result);
+  } catch (error) {
+    next(error);
+  }
+}
