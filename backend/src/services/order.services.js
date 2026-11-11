@@ -6,6 +6,7 @@ import * as orderModel from "../models/order.model.js";
 import { TRANSITIONS } from "../constants/orderStatus.js";
 
 const ROLES_SEE_REVENUE = ["boss", "superadmin"];
+const STAFF_ROLES = ["admin", "boss", "superadmin"];
 const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 const makeTrackingSuffix = () =>
   Array.from({ length: 6 }, () => CHARS[randomInt(CHARS.length)]).join("");
@@ -189,4 +190,43 @@ export async function getStaffOrders(filters, page, limit, role) {
       totalPages: Math.ceil(total / limit),
     },
   };
+}
+
+export async function getOrderDetail(orderId, userId, role) {
+  const order = await orderModel.findOrderById(orderId);
+
+  if (!order) throw new HttpError(404, "Order not found");
+  const isStaff = STAFF_ROLES.includes(role);
+  const isOwner = order.userId === userId;
+  if (!isStaff && !isOwner) throw new HttpError(404, "Order not found");
+
+  const [items, history] = await Promise.all([
+    orderModel.findItemsByOrderId(order.id),
+    orderModel.findHistoryByOrderId(order.id),
+  ]);
+  const canSeePrices = role === "customer" || ROLES_SEE_REVENUE.includes(role);
+
+  const result = {
+    id: order.id,
+    trackingCode: order.trackingCode,
+    status: order.status,
+    pickupAddress: order.pickupAddress,
+    pickupNotes: order.pickupNotes,
+    createdAt: order.createdAt,
+    items: canSeePrices
+      ? items
+      : items.map(({ price, addonPrice, ...rest }) => rest),
+    history: history.map(({ id, ...rest }) => rest),
+  };
+
+  if (isStaff) {
+    result.customerName = order.customerName;
+    result.customerPhone = order.customerPhone;
+  }
+
+  if (canSeePrices) {
+    result.totalPrice = order.totalPrice;
+  }
+
+  return result;
 }
