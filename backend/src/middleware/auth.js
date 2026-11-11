@@ -7,7 +7,7 @@ export const auth = (req, res, next) => {
 
   try {
     const payload = jwt.verify(token, process.env.JWT_SECRET);
-    req.user = { id: payload.sub, role: payload.role };
+    req.user = { id: Number(payload.sub), role: payload.role };
     next();
   } catch (error) {
     res.status(401).json({ message: "Invalid/Expired Token" });
