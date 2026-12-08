@@ -230,3 +230,23 @@ export async function getOrderDetail(orderId, userId, role) {
 
   return result;
 }
+
+export async function getSalesReport(dateFrom, dateTo) {
+  const [summary, byStatus, daily, topServices] = await Promise.all([
+    orderModel.getSalesSummary(dateFrom, dateTo),
+    orderModel.getOrderCountByStatus(dateFrom, dateTo),
+    orderModel.getDailySales(dateFrom, dateTo),
+    orderModel.getTopServices(dateFrom, dateTo, 5),
+  ]);
+
+  return {
+    range: {
+      dateFrom: dateFrom,
+      dateTo: dateTo,
+    },
+    summary: summary,
+    byStatus: byStatus,
+    daily: daily,
+    topServices: topServices,
+  };
+}
