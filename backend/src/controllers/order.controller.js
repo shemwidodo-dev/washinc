@@ -221,3 +221,49 @@ export async function getOrderDetail(req, res, next) {
     next(error);
   }
 }
+
+export async function getSalesReport(req, res, next) {
+  try {
+    const query = req.query ?? {};
+    const regex = /^\d{4}-\d{2}-\d{2}$/;
+    let dateFrom = query.dateFrom === undefined ? "" : query.dateFrom;
+    if (dateFrom && !regex.test(dateFrom))
+      return res.status(400).json({ message: "Date From format is wrong" });
+    if (dateFrom && !isValidDate(dateFrom))
+      return res.status(400).json({ message: "Date From is not real" });
+    let dateTo = query.dateTo === undefined ? "" : query.dateTo;
+    if (dateTo && !regex.test(dateTo))
+      return res.status(400).json({ message: "Date To format is wrong" });
+    if (dateTo && !isValidDate(dateTo))
+      return res.status(400).json({ message: "Date To is not real" });
+    if (dateFrom && dateTo && dateFrom > dateTo)
+      return res.status(400).json({ message: "Date From pass Date To" });
+    if (!dateFrom && !dateTo) {
+      const now = Date.now();
+      const thirtyDaysInMs = 30 * 24 * 60 * 60 * 1000;
+      const pgDateFormatter = new Intl.DateTimeFormat("sv-SE", {
+        timeZone: "Asia/Jakarta",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      });
+
+      dateFrom = pgDateFormatter.format(now - thirtyDaysInMs);
+      dateTo = pgDateFormatter.format(now);
+    } else if (!dateFrom || !dateTo) {
+      return res.status(400).json({ message: "Invalid Date" });
+    }
+    let selisih =
+      (new Date(`${dateTo}T00:00:00Z`) - new Date(`${dateFrom}T00:00:00Z`)) /
+      86400000;
+    if (selisih > 366) {
+      return res
+        .status(400)
+        .json({ message: "Can't generate report over 1 year" });
+    }
+    const result = await orderService.getSalesReport(dateFrom, dateTo);
+    res.status(200).json(result);
+  } catch (error) {
+    next(error);
+  }
+}
