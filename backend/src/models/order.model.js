@@ -210,3 +210,57 @@ export async function findOrderById(orderId) {
     createdAt: r.created_at,
   };
 }
+
+export async function getSalesSummary(dateFrom, dateTo) {
+  const { rows } = await query(
+    "SELECT COALESCE(SUM(total_price),0) as total_revenue, COUNT(*) as total_orders FROM orders WHERE status <> 'cancelled' AND created_at >= (($1::date)::timestamp) AT TIME ZONE 'Asia/Jakarta' AND created_at < (($2::date + 1)::timestamp) AT TIME ZONE 'Asia/Jakarta'",
+    [dateFrom, dateTo],
+  );
+  const r = rows[0];
+
+  return {
+    totalRevenue: Number(r.total_revenue),
+    totalOrders: Number(r.total_orders),
+    averageOrderValue:
+      Number(r.total_orders) === 0
+        ? 0
+        : Math.round(Number(r.total_revenue) / Number(r.total_orders)),
+  };
+}
+
+export async function getOrderCountByStatus(dateFrom, dateTo) {
+  const { rows } = await query(
+    "SELECT status, COUNT(status) FROM orders WHERE created_at >= (($1::date)::timestamp) AT TIME ZONE 'Asia/Jakarta' AND created_at < (($2::date + 1)::timestamp) AT TIME ZONE 'Asia/Jakarta' GROUP BY status",
+    [dateFrom, dateTo],
+  );
+
+  return rows.map((r) => ({
+    status: r.status,
+    count: Number(r.count),
+  }));
+}
+
+export async function getDailySales(dateFrom, dateTo) {
+  const { rows } = await query(
+    "SELECT to_char(d, 'YYYY-MM-DD') AS day, COUNT(o.id) AS orders, COALESCE(SUM(o.total_price), 0) AS revenue FROM generate_series($1::date::timestamp, $2::date::timestamp, interval '1 day') AS d LEFT JOIN orders o ON (o.created_at AT TIME ZONE 'Asia/Jakarta')::date = d::date AND o.status <> 'cancelled' GROUP BY d ORDER BY d",
+    [dateFrom, dateTo],
+  );
+
+  return rows.map((r) => ({
+    date: r.day,
+    orders: Number(r.orders),
+    revenue: Number(r.revenue),
+  }));
+}
+
+export async function getTopServices(dateFrom, dateTo, limit) {
+  const { rows } = await query(
+    "SELECT s.id, s.name, COUNT(oi.service_id) as count FROM order_items oi JOIN services s ON oi.service_id = s.id JOIN orders o ON oi.order_id = o.id WHERE o.created_at >= (($1::date)::timestamp) AT TIME ZONE 'Asia/Jakarta' AND o.created_at < (($2::date + 1)::timestamp) AT TIME ZONE 'Asia/Jakarta' AND o.status <> 'cancelled' GROUP BY s.id, s.name ORDER BY count DESC, s.name LIMIT $3",
+    [dateFrom, dateTo, limit],
+  );
+  return rows.map((r) => ({
+    serviceId: Number(r.id),
+    name: r.name,
+    count: Number(r.count),
+  }));
+}
