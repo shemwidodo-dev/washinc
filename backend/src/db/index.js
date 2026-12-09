@@ -1,12 +1,12 @@
-import "dotenv/config";
+import { env } from "../config/env.js";
 import pg from "pg";
 
 const pool = new pg.Pool({
-  host: process.env.DB_HOST,
-  port: Number(process.env.DB_PORT),
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  database: process.env.DB_NAME,
+  host: env.databaseHost,
+  port: Number(env.databasePort),
+  user: env.databaseUser,
+  password: env.databasePassword,
+  database: env.databaseName,
 });
 
 export const query = (text, params) => pool.query(text, params);
