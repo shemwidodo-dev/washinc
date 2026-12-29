@@ -26,7 +26,7 @@ function Navbar() {
               key={label}
               to={to}
               onClick={() => setOpen(false)}
-              className="text-sm font-semibold text-slate-600 transition hover:text-blue-600"
+              className="text-sm font-semibold text-slate-600 transition hover:text-[#12a491]"
             >
               {label}
             </HashLink>

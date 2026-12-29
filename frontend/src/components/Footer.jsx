@@ -10,7 +10,7 @@ function Footer() {
           <Logo />
           <p className="mt-3 max-w-xs text-sm leading-6 text-slate-500">
             Sepatu bersih, langkah lebih percaya diri. Rawat sepatu kesayanganmu
-            bersama ShoeClean.
+            bersama Washinc.
           </p>
         </div>
         <div>
@@ -25,13 +25,13 @@ function Footer() {
           <h4 className="font-bold">Hubungi Kami</h4>
           <div className="mt-4 grid gap-3 text-sm text-slate-500">
             <span className="flex gap-2">
-              <Phone size={16} /> 0812-3456-7890
+              <Phone size={16} /> 0822-4549-9263
             </span>
             <span className="flex gap-2">
-              <Mail size={16} /> hello@shoeclean.id
+              <Mail size={16} /> hello@washinc.id
             </span>
             <span className="flex gap-2">
-              <MapPin size={16} /> Surabaya, Indonesia
+              <MapPin size={16} /> Malang, Indonesia
             </span>
           </div>
         </div>
@@ -44,7 +44,7 @@ function Footer() {
         </div>
       </div>
       <div className="border-t border-blue-50 py-5 text-center text-xs text-slate-400">
-        © 2026 ShoeClean. All rights reserved.
+        © 2026 WASHINC. All rights reserved.
       </div>
     </footer>
   );

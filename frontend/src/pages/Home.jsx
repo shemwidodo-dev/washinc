@@ -31,19 +31,19 @@ function Home() {
         <div className="container-page grid flex-1 grid-cols-1 items-center gap-3 py-5 sm:gap-6 sm:py-10 lg:grid-cols-2 lg:gap-8 lg:py-10">
           {/* HERO TEXT */}
           <div className="relative z-10 order-1">
-            <span className="inline-flex items-center gap-2 rounded-full bg-blue-100 px-3 py-1.5 text-[10px] font-bold text-blue-700 sm:px-4 sm:py-2 sm:text-xs">
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#d4fff9] px-3 py-1.5 text-[10px] font-bold text-[#12a491] sm:px-4 sm:py-2 sm:text-xs">
               <Sparkles size={13} />
               Sepatu Bersih, Langkah Lebih Percaya Diri
             </span>
 
             <h1 className="mt-3 max-w-xl text-[30px] font-extrabold leading-[1.12] tracking-tight text-navy sm:mt-5 sm:text-4xl lg:mt-6 lg:text-6xl">
               Layanan Cuci Sepatu{" "}
-              <span className="text-blue-600">Profesional</span> & Terpercaya
+              <span className="text-[#12a491]">Profesional</span> & Terpercaya
             </h1>
 
             <p className="mt-3 max-w-lg text-sm leading-6 text-slate-600 sm:mt-5 sm:text-base sm:leading-7 lg:text-lg lg:leading-8">
               Bersihkan sepatu kesayanganmu dengan mudah, cepat, dan hasil
-              maksimal hanya di ShoeClean!
+              maksimal hanya di Washinc!
             </p>
 
             <div className="mt-4 flex flex-wrap gap-2 sm:mt-7 sm:gap-3">
@@ -65,17 +65,17 @@ function Home() {
 
             <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-[11px] font-semibold text-slate-600 sm:mt-7 sm:gap-6 sm:text-sm">
               <span className="flex items-center gap-1.5">
-                <ShieldCheck size={16} className="text-blue-600" />
+                <ShieldCheck size={16} className="text-[#12a491]" />
                 Bersih Maksimal
               </span>
 
               <span className="flex items-center gap-1.5">
-                <Zap size={16} className="text-blue-600" />
+                <Zap size={16} className="text-[#12a491]" />
                 Proses 2-3 Hari
               </span>
 
               <span className="flex items-center gap-1.5">
-                <CheckCircle2 size={16} className="text-blue-600" />
+                <CheckCircle2 size={16} className="text-[#12a491]" />
                 Harga Terjangkau
               </span>
             </div>
@@ -88,7 +88,7 @@ function Home() {
               className="mx-auto flex max-w-2xl flex-col gap-2 rounded-2xl border border-blue-100 bg-white p-2.5 shadow-xl shadow-blue-900/10 sm:flex-row sm:gap-3 sm:p-3"
             >
               <div className="flex flex-1 items-center gap-3 rounded-xl bg-slate-50 px-3 sm:px-4">
-                <Search size={19} className="shrink-0 text-blue-600" />
+                <Search size={19} className="shrink-0 text-[#12a491]" />
 
                 <input
                   value={code}
@@ -120,12 +120,12 @@ function Home() {
 
             <img
               className="relative z-10 h-full w-full object-contain drop-shadow-2xl lg:h-auto lg:max-h-[480px] lg:max-w-[570px]"
-              src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1100&q=85"
+              src="https://images.unsplash.com/photo-1602454272206-9bb14cb7bec9?q=80&w=1973&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
               alt="Sneaker bersih"
             />
 
             <div className="absolute bottom-1 right-0 z-20 rounded-xl border border-white bg-white/90 px-3 py-2 shadow-xl sm:bottom-3 sm:p-4">
-              <p className="text-xs font-extrabold text-blue-700 sm:text-base">
+              <p className="text-xs font-extrabold text-[#12a491] sm:text-base">
                 Clean Shoes,
               </p>
               <p className="text-[10px] font-semibold text-navy sm:text-sm">
@@ -156,7 +156,7 @@ function Home() {
               key={title}
               className="rounded-2xl border border-blue-100 bg-white p-6 soft-shadow"
             >
-              <div className="mb-4 grid h-12 w-12 place-items-center rounded-xl bg-blue-50 text-blue-600">
+              <div className="mb-4 grid h-12 w-12 place-items-center rounded-xl bg-blue-50 text-[#12a491]">
                 <Icon size={25} />
               </div>
               <h3 className="font-bold">{title}</h3>
@@ -167,11 +167,11 @@ function Home() {
       </section>
       <section id="cara-kerja" className="container-page py-10 scroll-mt-15">
         <div className="mb-8 text-center">
-          <p className="text-sm font-bold uppercase tracking-widest text-blue-600">
+          <p className="text-sm font-bold uppercase tracking-widest text-[#12a491]">
             Simple & praktis
           </p>
           <h2 className="mt-2 text-3xl font-extrabold text-navy">
-            Cara Kerja ShoeClean
+            Cara Kerja Washinc
           </h2>
           <p className="mt-2 text-slate-500">
             Proses mudah, tinggal duduk manis sepatu kamu beres!
@@ -198,10 +198,10 @@ function Home() {
               key={n}
               className="rounded-2xl border border-blue-100 bg-white p-6 text-center"
             >
-              <span className="mx-auto grid h-11 w-11 place-items-center rounded-2xl bg-blue-600 text-sm font-extrabold text-white">
+              <span className="mx-auto grid h-11 w-11 place-items-center rounded-2xl bg-[#12a491] text-sm font-extrabold text-white">
                 {n}
               </span>
-              <I className="mx-auto my-5 text-blue-600" size={30} />
+              <I className="mx-auto my-5 text-[#12a491]" size={30} />
               <h3 className="font-bold">{t}</h3>
               <p className="mt-2 text-sm leading-6 text-slate-500">{d}</p>
             </div>
@@ -212,19 +212,18 @@ function Home() {
         id="tentang"
         className="container-page mt-12 grid gap-6 lg:grid-cols-[1fr_1.2fr] scroll-mt-25"
       >
-        <div className="rounded-3xl bg-navy p-8 text-white">
-          <p className="text-sm font-bold text-blue-200">DIPERCAYA PELANGGAN</p>
-          <h2 className="mt-3 text-3xl font-extrabold">
+        <div className="rounded-3xl bg-[#002722] p-8">
+          <p className="text-sm font-bold text-[#9ed4cd]">
+            DIPERCAYA PELANGGAN
+          </p>
+          <h2 className="mt-3 text-3xl font-extrabold text-white">
             Sepatu bersih, kamu makin percaya diri.
           </h2>
           <p className="mt-4 leading-7 text-blue-100">
-            Kami percaya setiap sepatu punya cerita. ShoeClean hadir untuk
-            menjaga setiap langkah tetap nyaman dan penuh percaya diri.
+            Kami percaya setiap sepatu punya cerita. Washinc hadir untuk menjaga
+            setiap langkah tetap nyaman dan penuh percaya diri.
           </p>
-          <Button
-            to="/order"
-            className="mt-7 bg-white text-blue-700 hover:bg-blue-50"
-          >
+          <Button variant="secondary" to="/order" className="mt-7">
             Mulai Pesan <ArrowRight size={17} />
           </Button>
         </div>
@@ -257,7 +256,7 @@ function Home() {
         </div>
       </section>
       <section className="container-page mt-12">
-        <div className="flex flex-col items-start justify-between gap-6 overflow-hidden rounded-3xl bg-gradient-to-r from-blue-700 to-blue-500 p-8 text-white md:flex-row md:items-center md:p-12">
+        <div className="flex flex-col items-start justify-between gap-6 overflow-hidden rounded-3xl bg-linear-to-r from-[#12a491] to-[#56d3c2] p-8 text-white md:flex-row md:items-center md:p-12">
           <div>
             <p className="text-sm font-semibold text-blue-100">
               Waktunya sepatu kamu tampil maksimal
@@ -266,10 +265,7 @@ function Home() {
               Pesan sekarang dan rasakan perbedaannya!
             </h2>
           </div>
-          <Button
-            to="/order"
-            className="shrink-0 bg-white text-blue-700 hover:bg-blue-50"
-          >
+          <Button variant="secondary" to="/order" className="shrink-0">
             Pesan Sekarang <ArrowRight size={17} />
           </Button>
         </div>
