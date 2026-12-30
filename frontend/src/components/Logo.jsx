@@ -9,7 +9,7 @@ function Logo({ light = false, setOpen }) {
       onClick={() => setOpen(false)}
     >
       <span
-        className={`grid h-10 w-10 place-items-center rounded-2xl ${light ? "bg-white/15" : "bg-blue-100"} text-[#12a491]`}
+        className={`grid h-10 w-10 place-items-center rounded-2xl ${light ? "bg-white/15" : "bg-brand-100"} text-brand-600`}
       >
         <span className="text-2xl">
           <img src={LogoWashinc} />
@@ -17,7 +17,7 @@ function Logo({ light = false, setOpen }) {
       </span>
       <span>
         WASH
-        <span className={light ? "text-[#55d6c5]" : "text-[#12a491]"}>INC</span>
+        <span className={light ? "text-brand-200" : "text-brand-600"}>INC</span>
       </span>
     </HashLink>
   );

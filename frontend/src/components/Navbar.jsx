@@ -16,7 +16,7 @@ function Navbar() {
   ];
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-blue-100/70 bg-white/85 backdrop-blur-xl">
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-brand-100/70 bg-white/85 backdrop-blur-xl">
       <div className="container-page flex h-19 items-center justify-between">
         <Logo setOpen={setOpen} />
         <nav className="hidden items-center gap-7 lg:flex">
@@ -26,7 +26,7 @@ function Navbar() {
               key={label}
               to={to}
               onClick={() => setOpen(false)}
-              className="text-sm font-semibold text-slate-600 transition hover:text-[#12a491]"
+              className="text-sm font-semibold text-slate-600 transition hover:text-brand-600"
             >
               {label}
             </HashLink>
@@ -49,7 +49,7 @@ function Navbar() {
         </button>
       </div>
       {open && (
-        <div className="absolute inset-x-0 top-full z-50 border-t border-blue-100 bg-white px-5 py-4 lg:hidden">
+        <div className="absolute inset-x-0 top-full z-50 border-t border-brand-100 bg-white px-5 py-4 lg:hidden">
           <div className="container-page flex flex-col gap-3">
             {links.map(([label, to]) => (
               <HashLink

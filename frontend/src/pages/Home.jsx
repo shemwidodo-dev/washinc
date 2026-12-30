@@ -27,18 +27,18 @@ function Home() {
 
   return (
     <main className="pt-20">
-      <section className="relative flex min-h-[calc(100svh-72px)] flex-col justify-center overflow-hidden bg-linear-to-br from-blue-50 via-white to-blue-100">
+      <section className="relative flex min-h-[calc(100svh-72px)] flex-col justify-center overflow-hidden bg-linear-to-br from-brand-50 via-white to-brand-100">
         <div className="container-page grid flex-1 grid-cols-1 items-center gap-3 py-5 sm:gap-6 sm:py-10 lg:grid-cols-2 lg:gap-8 lg:py-10">
           {/* HERO TEXT */}
           <div className="relative z-10 order-1">
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#d4fff9] px-3 py-1.5 text-[10px] font-bold text-[#12a491] sm:px-4 sm:py-2 sm:text-xs">
+            <span className="inline-flex items-center gap-2 rounded-full bg-brand-100 px-3 py-1.5 text-[10px] font-bold text-brand-700 sm:px-4 sm:py-2 sm:text-xs">
               <Sparkles size={13} />
               Sepatu Bersih, Langkah Lebih Percaya Diri
             </span>
 
             <h1 className="mt-3 max-w-xl text-[30px] font-extrabold leading-[1.12] tracking-tight text-navy sm:mt-5 sm:text-4xl lg:mt-6 lg:text-6xl">
               Layanan Cuci Sepatu{" "}
-              <span className="text-[#12a491]">Profesional</span> & Terpercaya
+              <span className="text-brand-600">Profesional</span> & Terpercaya
             </h1>
 
             <p className="mt-3 max-w-lg text-sm leading-6 text-slate-600 sm:mt-5 sm:text-base sm:leading-7 lg:text-lg lg:leading-8">
@@ -65,17 +65,17 @@ function Home() {
 
             <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-[11px] font-semibold text-slate-600 sm:mt-7 sm:gap-6 sm:text-sm">
               <span className="flex items-center gap-1.5">
-                <ShieldCheck size={16} className="text-[#12a491]" />
+                <ShieldCheck size={16} className="text-brand-600" />
                 Bersih Maksimal
               </span>
 
               <span className="flex items-center gap-1.5">
-                <Zap size={16} className="text-[#12a491]" />
+                <Zap size={16} className="text-brand-600" />
                 Proses 2-3 Hari
               </span>
 
               <span className="flex items-center gap-1.5">
-                <CheckCircle2 size={16} className="text-[#12a491]" />
+                <CheckCircle2 size={16} className="text-brand-600" />
                 Harga Terjangkau
               </span>
             </div>
@@ -85,10 +85,10 @@ function Home() {
           <div className="container-page relative z-20 order-2 w-full! px-0! lg:order-3 lg:col-span-2">
             <form
               onSubmit={submit}
-              className="mx-auto flex max-w-2xl flex-col gap-2 rounded-2xl border border-blue-100 bg-white p-2.5 shadow-xl shadow-blue-900/10 sm:flex-row sm:gap-3 sm:p-3"
+              className="mx-auto flex max-w-2xl flex-col gap-2 rounded-2xl border border-brand-100 bg-white p-2.5 shadow-xl shadow-brand-900/10 sm:flex-row sm:gap-3 sm:p-3"
             >
               <div className="flex flex-1 items-center gap-3 rounded-xl bg-slate-50 px-3 sm:px-4">
-                <Search size={19} className="shrink-0 text-[#12a491]" />
+                <Search size={19} className="shrink-0 text-brand-600" />
 
                 <input
                   value={code}
@@ -125,7 +125,7 @@ function Home() {
             />
 
             <div className="absolute bottom-1 right-0 z-20 rounded-xl border border-white bg-white/90 px-3 py-2 shadow-xl sm:bottom-3 sm:p-4">
-              <p className="text-xs font-extrabold text-[#12a491] sm:text-base">
+              <p className="text-xs font-extrabold text-brand-700 sm:text-base">
                 Clean Shoes,
               </p>
               <p className="text-[10px] font-semibold text-navy sm:text-sm">
@@ -154,9 +154,9 @@ function Home() {
           ].map(([title, desc, Icon]) => (
             <div
               key={title}
-              className="rounded-2xl border border-blue-100 bg-white p-6 soft-shadow"
+              className="rounded-2xl border border-brand-100 bg-white p-6 soft-shadow"
             >
-              <div className="mb-4 grid h-12 w-12 place-items-center rounded-xl bg-blue-50 text-[#12a491]">
+              <div className="mb-4 grid h-12 w-12 place-items-center rounded-xl bg-brand-50 text-brand-600">
                 <Icon size={25} />
               </div>
               <h3 className="font-bold">{title}</h3>
@@ -167,7 +167,7 @@ function Home() {
       </section>
       <section id="cara-kerja" className="container-page py-10 scroll-mt-15">
         <div className="mb-8 text-center">
-          <p className="text-sm font-bold uppercase tracking-widest text-[#12a491]">
+          <p className="text-sm font-bold uppercase tracking-widest text-brand-600">
             Simple & praktis
           </p>
           <h2 className="mt-2 text-3xl font-extrabold text-navy">
@@ -196,12 +196,12 @@ function Home() {
           ].map(([n, t, d, I]) => (
             <div
               key={n}
-              className="rounded-2xl border border-blue-100 bg-white p-6 text-center"
+              className="rounded-2xl border border-brand-100 bg-white p-6 text-center"
             >
-              <span className="mx-auto grid h-11 w-11 place-items-center rounded-2xl bg-[#12a491] text-sm font-extrabold text-white">
+              <span className="mx-auto grid h-11 w-11 place-items-center rounded-2xl bg-brand-600 text-sm font-extrabold text-white">
                 {n}
               </span>
-              <I className="mx-auto my-5 text-[#12a491]" size={30} />
+              <I className="mx-auto my-5 text-brand-600" size={30} />
               <h3 className="font-bold">{t}</h3>
               <p className="mt-2 text-sm leading-6 text-slate-500">{d}</p>
             </div>
@@ -212,14 +212,14 @@ function Home() {
         id="tentang"
         className="container-page mt-12 grid gap-6 lg:grid-cols-[1fr_1.2fr] scroll-mt-25"
       >
-        <div className="rounded-3xl bg-[#002722] p-8">
-          <p className="text-sm font-bold text-[#9ed4cd]">
+        <div className="rounded-3xl bg-navy p-8">
+          <p className="text-sm font-bold text-brand-200">
             DIPERCAYA PELANGGAN
           </p>
           <h2 className="mt-3 text-3xl font-extrabold text-white">
             Sepatu bersih, kamu makin percaya diri.
           </h2>
-          <p className="mt-4 leading-7 text-blue-100">
+          <p className="mt-4 leading-7 text-brand-100">
             Kami percaya setiap sepatu punya cerita. Washinc hadir untuk menjaga
             setiap langkah tetap nyaman dan penuh percaya diri.
           </p>
@@ -227,7 +227,7 @@ function Home() {
             Mulai Pesan <ArrowRight size={17} />
           </Button>
         </div>
-        <div className="rounded-3xl border border-blue-100 bg-white p-8">
+        <div className="rounded-3xl border border-brand-100 bg-white p-8">
           <h3 className="text-xl font-extrabold">Apa kata pelanggan kami?</h3>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             {[
@@ -240,7 +240,7 @@ function Home() {
                 "Website-nya mudah, prosesnya jelas, sepatu jadi kayak baru lagi!",
               ],
             ].map(([name, quote]) => (
-              <div key={name} className="rounded-2xl bg-blue-50/70 p-5">
+              <div key={name} className="rounded-2xl bg-brand-50/70 p-5">
                 <div className="flex gap-1 text-amber-400">
                   {Array.from({ length: 5 }, (_, i) => (
                     <Star key={i} size={14} fill="currentColor" />
@@ -256,9 +256,9 @@ function Home() {
         </div>
       </section>
       <section className="container-page mt-12">
-        <div className="flex flex-col items-start justify-between gap-6 overflow-hidden rounded-3xl bg-linear-to-r from-[#12a491] to-[#56d3c2] p-8 text-white md:flex-row md:items-center md:p-12">
+        <div className="flex flex-col items-start justify-between gap-6 overflow-hidden rounded-3xl bg-linear-to-r from-brand-700 to-brand-500 p-8 text-white md:flex-row md:items-center md:p-12">
           <div>
-            <p className="text-sm font-semibold text-blue-100">
+            <p className="text-sm font-semibold text-brand-100">
               Waktunya sepatu kamu tampil maksimal
             </p>
             <h2 className="mt-2 max-w-xl text-3xl font-extrabold">

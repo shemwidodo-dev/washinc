@@ -2,25 +2,32 @@
 
 @theme {
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  --color-brand-50: #eff6ff;
-  --color-brand-100: #dbeafe;
-  --color-brand-500: #3b82f6;
-  --color-brand-600: #2563eb;
-  --color-brand-700: #1d4ed8;
-  --color-navy: #10234f;
+  /* WASHINC brand palette — primary sampled from the supplied logo (#11A490). */
+  --color-brand-50: #EAF8F5;
+  --color-brand-100: #D3F1EA;
+  --color-brand-200: #A9E3D8;
+  --color-brand-300: #76D1C2;
+  --color-brand-400: #42BBAA;
+  --color-brand-500: #11A490;
+  --color-brand-600: #0F907F;
+  --color-brand-700: #0D7669;
+  --color-brand-800: #0B5D54;
+  --color-brand-900: #094940;
+  --color-navy: #123B35;
 }
 
-:root { font-family: "DM Sans", sans-serif; color: #10234f; background: #f7faff; font-synthesis: none; }
+:root { font-family: "DM Sans", sans-serif; color: #123B35; background: #F6FBF9; font-synthesis: none; }
 * { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body { margin: 0; min-width: 320px; }
 button, input, select, textarea { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
-::selection { background: #bfdbfe; color: #10234f; }
+::selection { background: #A9E3D8; color: #123B35; }
 .container-page { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
-.soft-shadow { box-shadow: 0 14px 40px rgba(37, 99, 235, .09); }
+.soft-shadow { box-shadow: 0 14px 40px rgba(17, 164, 144, .10); }
 .glass { background: rgba(255,255,255,.82); backdrop-filter: blur(16px); }
-.hero-orb { background: radial-gradient(circle at 50% 50%, #bfdbfe 0, #dbeafe 42%, transparent 72%); }
+.hero-orb { background: radial-gradient(circle at 50% 50%, #A9E3D8 0, #D3F1EA 42%, transparent 72%); }
 
-.field { display:block; width:100%; border:1px solid #e2e8f0; border-radius:12px; background:#fff; padding:12px 14px; color:#10234f; outline:none; transition:border-color .2s, box-shadow .2s; }
-.field:focus { border-color:#60a5fa; box-shadow:0 0 0 3px rgba(59,130,246,.12); }
+.field { display:block; width:100%; border:1px solid #e2e8f0; border-radius:12px; background:#fff; padding:12px 14px; color:#123B35; outline:none; transition:border-color .2s, box-shadow .2s; }
+.field:focus { border-color:#42BBAA; box-shadow:0 0 0 3px rgba(17,164,144,.14); }
 .field::placeholder { color:#94a3b8; }

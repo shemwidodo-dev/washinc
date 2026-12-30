@@ -4,7 +4,7 @@ import Logo from "./Logo";
 
 function Footer() {
   return (
-    <footer className="mt-20 border-t border-blue-100 bg-white">
+    <footer className="mt-20 border-t border-brand-100 bg-white">
       <div className="container-page grid gap-10 py-12 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
         <div>
           <Logo />
@@ -37,13 +37,13 @@ function Footer() {
         </div>
         <div>
           <h4 className="font-bold">Ikuti Kami</h4>
-          <div className="mt-4 flex gap-3 text-blue-600">
+          <div className="mt-4 flex gap-3 text-brand-600">
             {/* <Instagram /> */}
             {/* <Facebook /> */}
           </div>
         </div>
       </div>
-      <div className="border-t border-blue-50 py-5 text-center text-xs text-slate-400">
+      <div className="border-t border-brand-50 py-5 text-center text-xs text-slate-400">
         © 2026 WASHINC. All rights reserved.
       </div>
     </footer>
